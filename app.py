@@ -2,6 +2,7 @@ from flask import Flask, request, render_template
 import pandas as pd
 import numpy as np
 import joblib
+import os
 
 app = Flask(__name__)
 
@@ -80,6 +81,8 @@ def predict():
             max_area=max_area
         )
 
-#if __name__ == "__main__":
+# Only used for local testing
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 8000))
+    app.run(host="0.0.0.0", port=port)
 
-    #app.run(host="0.0.0.0", port=8000)  # Azure uses 8000 by default
