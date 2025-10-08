@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bangkok House Price Predictor</title>
+</head>
+<body>
+    <h2>Bangkok House Price Predictor</h2>
+    <form action="/predict" method="post">
+        Property Type:
+        <select name="Property_Type" required>
+            {% for pt in property_types %}
+                <option value="{{ pt }}" {% if selected_property==pt %}selected{% endif %}>{{ pt }}</option>
+            {% endfor %}
+        </select><br>
+
+        Location:
+        <select name="Location" required>
+            {% for loc in locations %}
+                <option value="{{ loc }}" {% if selected_location==loc %}selected{% endif %}>{{ loc }}</option>
+            {% endfor %}
+        </select><br>
+
+        Area (sq. ft.):
+        <input type="number" name="Area" min="{{min_area}}" max="{{max_area}}" value="{{ selected_area or min_area }}" required> <br>
+
+        Bedrooms:
+        <input name="Bedrooms" type="number" min="1" max="5" value="{{ selected_bedrooms or 1 }}" required><br>
+
+        Bathrooms:
+        <input name="Bathrooms" type="number" min="1" max="4" value="{{ selected_bathrooms or 1 }}" required><br>
+
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if prediction %}
+        <h3>{{ prediction }}</h3>
+    {% endif %}
+</body>
+</html>
